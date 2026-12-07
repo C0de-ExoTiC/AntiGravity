@@ -3,12 +3,13 @@
 import { motion } from "framer-motion";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 const features = [
-    "Kristallklare 4K-Aufnahmen bei Tag & Nacht",
-    "Intelligente KI-Erkennung (Mensch vs. Tier/Auto)",
-    "Live-Zugriff per App – weltweit & verschlüsselt",
-    "Keine Abo-Gebühren (Lokale Speicherung)"
+    "Kameraauflösung und Nachtsicht passend zum Einsatzort",
+    "Objekterkennung je nach gewähltem System",
+    "Verschlüsselter Fernzugriff bei geeigneten Systemen",
+    "Lokale Speicherung je nach System und Leistungsumfang"
 ];
 
 export function SecuritySection() {
@@ -32,7 +33,7 @@ export function SecuritySection() {
                             Sicherheit kennt <span className="text-yellow-400">keinen Unterschied.</span>
                         </h2>
                         <p className="text-lg md:text-xl text-gray-400 leading-relaxed">
-                            Ob Industriehalle oder Einfamilienhaus – wir installieren Profi-Technik, die funktioniert.
+                            Wir beraten Unternehmen und Privatkunden zu geeigneten Kameras und individuell einstellbaren Datenschutzfunktionen.
                         </p>
                     </div>
 
@@ -70,16 +71,18 @@ export function SecuritySection() {
                     <div className="relative rounded-[2.5rem] overflow-hidden border border-yellow-500/20 aspect-square group">
                         {/* Gold overlay */}
                         <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 via-transparent to-transparent z-10" />
-                        <img
-                            src="https://images.unsplash.com/photo-1665848383782-1ea74efde68f?q=80&w=2000&auto=format&fit=crop"
-                            alt="Dome Überwachungskamera"
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        <Image
+                            src="/images/kamera.webp"
+                            alt=""
+                            fill
+                            sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 50vw, 640px"
+                            className="object-cover transition-transform duration-700 group-hover:scale-105"
                         />
                     </div>
                     {/* Floating Badge */}
                     <div className="absolute -bottom-4 -right-4 md:bottom-8 md:right-8 bg-black/80 backdrop-blur-xl border border-yellow-500/30 rounded-2xl p-4 md:p-6">
-                        <p className="text-yellow-400 font-bold text-lg">100% DSGVO-konform</p>
-                        <p className="text-gray-400 text-sm">Lokale Speicherung. Ihre Daten.</p>
+                        <p className="text-yellow-400 font-bold text-lg">Datenschutzfunktionen nach Bedarf</p>
+                        <p className="text-gray-400 text-sm">Zum Beispiel Privatzonen und Löschfristen.</p>
                     </div>
                 </motion.div>
 

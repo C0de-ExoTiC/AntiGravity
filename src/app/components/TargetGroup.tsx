@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
     Briefcase, Home, Server, Shield, Phone, Wrench,
-    Wifi, HardDrive, Smartphone, MonitorSpeaker
+    Wifi, HardDrive, Smartphone
 } from "lucide-react";
 
 const businessServices = [
@@ -25,14 +25,14 @@ const businessServices = [
     },
     {
         title: "Cyber Security",
-        description: "Firewalls, Endpoint Protection & Penetration Tests.",
+        description: "Beratung zu Firewalls und Schutz für Endgeräte.",
         icon: <Shield className="w-6 h-6" />
     }
 ];
 
 const privateServices = [
     {
-        title: "PC & Laptop Reparatur",
+        title: "PC- und Laptop-Service",
         description: "Hilfe bei Hardware-Defekten, Viren und langsamen Systemen.",
         icon: <Wrench className="w-6 h-6" />
     },
@@ -43,12 +43,12 @@ const privateServices = [
     },
     {
         title: "Datenrettung",
-        description: "Wiederherstellung verlorener Fotos, Videos und Dokumente.",
+        description: "Wir prüfen, ob sich verlorene Dateien wiederherstellen lassen.",
         icon: <HardDrive className="w-6 h-6" />
     },
     {
         title: "Einrichtungshilfe",
-        description: "Drucker, Router, Handy – wir machen alles startklar.",
+        description: "Einrichtung von Druckern, Routern und Smartphones nach Bedarf.",
         icon: <Smartphone className="w-6 h-6" />
     }
 ];
@@ -71,6 +71,8 @@ export function TargetGroup() {
                 {/* Toggle Switch - Stacks on very small screens */}
                 <div className="inline-flex flex-col sm:flex-row items-center bg-white/5 border border-white/10 rounded-3xl sm:rounded-full p-1 backdrop-blur-xl">
                     <button
+                        type="button"
+                        aria-pressed={isBusiness}
                         onClick={() => setIsBusiness(true)}
                         className={`flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full font-semibold transition-all duration-300 w-full sm:w-auto text-sm sm:text-base ${isBusiness
                             ? "bg-yellow-400 text-black"
@@ -81,6 +83,8 @@ export function TargetGroup() {
                         Geschäftskunden
                     </button>
                     <button
+                        type="button"
+                        aria-pressed={!isBusiness}
                         onClick={() => setIsBusiness(false)}
                         className={`flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-full font-semibold transition-all duration-300 w-full sm:w-auto text-sm sm:text-base ${!isBusiness
                             ? "bg-yellow-400 text-black"

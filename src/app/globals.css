@@ -17,6 +17,7 @@ body {
   overflow-x: hidden;
   position: relative;
   width: 100%;
+  overflow-wrap: anywhere;
 }
 
 /* Prevent horizontal scroll on all containers */
@@ -118,4 +119,33 @@ main,
   background-color: rgba(255, 215, 0, 0.1);
   border-color: rgba(255, 215, 0, 0.5);
   transform: scale(1.05);
+}
+:focus-visible {
+  outline: 2px solid #FFD700;
+  outline-offset: 4px;
+}
+
+#inhalt {
+  scroll-margin-top: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+  main [style*="opacity"] {
+    opacity: 1 !important;
+  }
+
+  main [style*="transform"] {
+    transform: none !important;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .bento-card img {
+    transition: none;
+  }
+
+  .btn-primary:hover,
+  .bento-card:hover img {
+    transform: none;
+  }
 }
