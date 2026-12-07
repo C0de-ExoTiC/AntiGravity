@@ -139,10 +139,8 @@ export default function Datenschutz() {
                     <section className={sectionStyle}>
                         <h2 className={headingStyle}>6. Cookies, lokale Ressourcen und externe Links</h2>
                         <p>
-                            Die Website setzt im regulären Betrieb keine Cookies für eigene Funktionen ein und verwendet
-                            weder Local Storage noch Session Storage für eine Wiedererkennung. Bilder und Schriftarten
-                            werden über unsere Website bereitgestellt. Es werden keine Werbe- oder Analyse-Skripte
-                            eingebunden. Ihr Browser kann Ressourcen für erneute Abrufe im regulären Browser-Cache halten.
+                            Wenn Sie optionale Statistik erlauben, zählt CXZ Insights (betrieben von CXZ-IT Solutions, ausgeliefert über Cloudflare) Seitenaufrufe auf ausgewählten öffentlichen Seiten. Die Auswertung speichert bis zu 30 Tage zusammengefasste Tageszahlen mit Seitenpfad, grober Geräteklasse und ausgewählten Herkunftsdomains. Abfrageparameter, URL-Fragmente und Formulareingaben werden nicht übertragen. Insights speichert keine Besucherkennung oder IP-Adresse in den Statistiken. Cloudflare verarbeitet technisch notwendige Verbindungsdaten beim Abruf. Ihre Auswahl wird für bis zu 180 Tage lokal im Browser gespeichert. Sie können sie jederzeit unten über „Datenschutz-Einstellungen“ ändern. Die Statistik erfolgt auf Grundlage Ihrer Einwilligung nach Art. 6 Abs. 1 Buchstabe a DSGVO. Weitere Informationen finden Sie in den
+                            <a className={linkStyle} href="https://cxz-tools.cxz-it-solutions.workers.dev/de/insights/privacy">Datenschutzhinweisen von CXZ Insights</a>.
                         </p>
                         <p>
                             Die Links unter IT-News führen zu externen Websites. Erst beim Aufruf eines Links baut Ihr

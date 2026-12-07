@@ -3,8 +3,11 @@ import { headers } from "next/headers";
 import localFont from "next/font/local";
 import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
+import { InsightsNavigation } from "./components/InsightsNavigation";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./insights-consent.css";
 import { Navbar } from "./components/Navbar";
 import { SiteMotion } from "./components/SiteMotion";
 
@@ -52,6 +55,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     <Navbar />
                     {children}
                 </SiteMotion>
+                <InsightsNavigation />
+                <Script src="/insights-consent.js" strategy="afterInteractive" nonce={nonce} />
                 <footer className="border-t border-white/10 py-12 px-6">
                     <div className="max-w-7xl mx-auto text-center space-y-6">
                         <Image src="/logo.png" width={64} height={64} alt="" className="mx-auto object-contain" />
@@ -63,6 +68,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                             <Link href="/impressum" className="hover:text-yellow-400">Impressum</Link>
                             <Link href="/datenschutz" className="hover:text-yellow-400">Datenschutz</Link>
                         </nav>
+                        <div data-cxz-insights-settings />
                     </div>
                 </footer>
             </body>

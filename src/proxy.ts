@@ -5,11 +5,11 @@ export function proxy(request: NextRequest) {
     const isDev = process.env.NODE_ENV === "development";
     const policy = [
         "default-src 'self'",
-        `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDev ? " 'unsafe-eval'" : ""}`,
+        `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://cxz-tools.cxz-it-solutions.workers.dev${isDev ? " 'unsafe-eval'" : ""}`,
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data:",
         "font-src 'self'",
-        "connect-src 'self'",
+        "connect-src 'self' https://cxz-tools.cxz-it-solutions.workers.dev",
         "object-src 'none'",
         "base-uri 'none'",
         "form-action 'self'",

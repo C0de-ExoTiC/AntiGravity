@@ -1,0 +1,12 @@
+{
+  "site": "d41cb129-458f-44f7-b175-e1da132dbef9",
+  "origins": [
+    "cxz-it.de"
+  ],
+  "pages": {
+    "/": "/",
+    "/leistungen": "/leistungen",
+    "/news": "/news"
+  },
+  "proof": "cxz-insights=6242df35ad31808dcb33a781ed4105ee"
+}

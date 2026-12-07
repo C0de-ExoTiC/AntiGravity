@@ -1,0 +1,7 @@
+[data-cxz-insights-settings] { margin-block: 1rem; text-align: inherit; }
+[data-cxz-insights-settings] summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+[data-cxz-insights-settings] p { margin: .55rem 0; }
+.cxz-insights-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .6rem; }
+.cxz-insights-actions button { min-height: 44px; padding: .3rem .8rem; border: 1px solid currentColor; border-radius: .35rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cxz-insights-actions button[aria-pressed='true'] { border-width: 2px; text-decoration: underline; }
+[data-cxz-insights-settings] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
