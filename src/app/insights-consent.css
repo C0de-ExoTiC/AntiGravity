@@ -1,33 +1,84 @@
 [data-cxz-insights-settings] { margin-block: 1rem; text-align: inherit; }
-[data-cxz-insights-settings] summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-[data-cxz-insights-settings] p { margin: .55rem 0; }
-.cxz-insights-actions { display: flex; flex-wrap: wrap; gap: .65rem; margin-block: .6rem; }
-.cxz-insights-actions button { min-height: 44px; padding: .3rem .8rem; border: 1px solid currentColor; border-radius: .35rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
-.cxz-insights-actions button[aria-pressed='true'] { border-width: 2px; text-decoration: underline; }
-[data-cxz-insights-settings] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+[data-cxz-insights-settings] button {
+  min-height: 44px;
+  padding: .25rem .4rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
 .cxz-insights-banner {
   position: fixed;
   z-index: 10000;
   inset-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   bottom: max(1rem, env(safe-area-inset-bottom));
   box-sizing: border-box;
-  max-width: 40rem;
+  max-width: 37rem;
   max-height: calc(100dvh - 2rem);
   overflow: auto;
   margin-inline: auto;
-  padding: clamp(1rem, 3vw, 1.5rem);
-  border: 1px solid #526276;
-  border-radius: .75rem;
-  background: #111827;
+  padding: clamp(1.05rem, 3.2vw, 1.65rem);
+  border: 1px solid #53677d;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #162338, #0d1421 65%);
   color: #f8fafc;
-  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+  box-shadow: 0 16px 54px rgb(0 0 0 / 55%);
   text-align: start;
   font: normal 1rem/1.5 system-ui, sans-serif;
 }
-.cxz-insights-banner[hidden] { display: none; }
-.cxz-insights-banner h2 { margin: 0; color: inherit; font: 700 1.125rem/1.3 system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
-.cxz-insights-banner p { margin: .5rem 0 1rem; color: inherit; }
-.cxz-insights-banner .cxz-insights-actions { margin: 0; }
-.cxz-insights-banner button { flex: 1 1 9rem; border-color: #94a3b8; background: #1e293b; color: #f8fafc; font-weight: 600; }
-.cxz-insights-banner button:hover { background: #334155; }
-.cxz-insights-banner button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.cxz-insights-banner [hidden], .cxz-insights-banner[hidden] { display: none; }
+.cxz-insights-brands { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem; margin-bottom: 1rem; }
+.cxz-insights-brands img { display: block; width: 52px; height: 54px; object-fit: contain; }
+.cxz-insights-product {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .45rem .7rem;
+  border: 1px solid #366779;
+  border-radius: .6rem;
+  background: #102838;
+  color: #a5f3fc;
+  font: 650 .875rem/1.3 system-ui, sans-serif;
+}
+.cxz-insights-product svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.cxz-insights-banner h2 {
+  margin: 0;
+  color: inherit;
+  font: 730 clamp(1.25rem, 4vw, 1.55rem)/1.22 system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-transform: none;
+}
+.cxz-insights-banner p { margin: .55rem 0 1rem; color: #d7e3ef; font: inherit; }
+.cxz-insights-banner .cxz-insights-status { color: #a5f3fc; font-size: .9rem; }
+.cxz-insights-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.cxz-insights-actions button {
+  min-height: 46px;
+  padding: .5rem .65rem;
+  border: 1px solid #8298ae;
+  border-radius: .55rem;
+  background: #1b2b40;
+  color: #f8fafc;
+  font: 650 .95rem/1.3 system-ui, sans-serif;
+  cursor: pointer;
+}
+.cxz-insights-actions button:hover { background: #2a4057; }
+.cxz-insights-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem; margin-top: .65rem; }
+.cxz-insights-links a, .cxz-insights-links button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .1rem;
+  border: 0;
+  background: transparent;
+  color: #c7e6f4;
+  font: 500 .85rem/1.4 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.cxz-insights-banner :focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+[data-cxz-insights-settings] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (max-width: 340px) { .cxz-insights-actions { grid-template-columns: 1fr; } }

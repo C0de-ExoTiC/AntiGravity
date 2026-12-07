@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                     {children}
                 </SiteMotion>
                 <InsightsNavigation />
-                <Script src="/insights-consent.js" strategy="afterInteractive" nonce={nonce} />
+                <Script src="/insights-consent.js?v=2" strategy="afterInteractive" nonce={nonce} />
                 <footer className="border-t border-white/10 py-12 px-6">
                     <div className="max-w-7xl mx-auto text-center space-y-6">
                         <Image src="/logo.png" width={64} height={64} alt="" className="mx-auto object-contain" />
@@ -68,7 +68,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
                             <Link href="/impressum" className="hover:text-yellow-400">Impressum</Link>
                             <Link href="/datenschutz" className="hover:text-yellow-400">Datenschutz</Link>
                         </nav>
-                        <div data-cxz-insights-settings />
+                        <div data-cxz-insights-settings data-cxz-insights-privacy="/datenschutz" />
                     </div>
                 </footer>
             </body>
