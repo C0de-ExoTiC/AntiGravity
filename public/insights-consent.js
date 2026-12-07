@@ -30,12 +30,16 @@
     const mount = document.querySelector('[data-cxz-insights-settings]');
     if (!mount) return;
 
+    function eligiblePage() {
+      return navigator.doNotTrack !== '1' && navigator.globalPrivacyControl !== true &&
+        Object.hasOwn(config.pages, location.pathname);
+    }
+
     function track() {
       const path = location.pathname;
       if (path !== lastPath) { lastPath = path; navigation++; }
       if (sentFor === navigation) return;
-      if (decision !== 'allow' || navigator.doNotTrack === '1' || navigator.globalPrivacyControl === true ||
-          !Object.hasOwn(config.pages, path)) return;
+      if (decision !== 'allow' || !eligiblePage()) return;
       const page = config.pages[path];
       const script = document.createElement('script');
       script.async = true;
@@ -66,33 +70,58 @@
     desc.textContent = 'Mit deiner Zustimmung zählt CXZ Insights Aufrufe ausgewählter Seiten. Du kannst deine Entscheidung hier jederzeit ändern.';
     const status = document.createElement('p');
     status.setAttribute('role', 'status');
-    const buttons = document.createElement('div');
-    buttons.className = 'cxz-insights-actions';
-    const decline = document.createElement('button');
-    decline.type = 'button';
-    decline.textContent = 'Ohne Statistik';
-    const allow = document.createElement('button');
-    allow.type = 'button';
-    allow.textContent = 'Statistik erlauben';
-    const updateStatus = () => {
+    const banner = document.createElement('aside');
+    banner.className = 'cxz-insights-banner';
+    banner.setAttribute('aria-labelledby', 'cxz-insights-banner-title');
+    const heading = document.createElement('h2');
+    heading.id = 'cxz-insights-banner-title';
+    heading.textContent = 'Optionale Website-Statistik';
+    const explanation = document.createElement('p');
+    explanation.textContent = 'Mit deiner Zustimmung zählt CXZ Insights Seitenaufrufe. Du kannst deine Wahl in den Datenschutz-Einstellungen jederzeit ändern.';
+
+    function choices() {
+      const buttons = document.createElement('div');
+      buttons.className = 'cxz-insights-actions';
+      const decline = document.createElement('button');
+      decline.type = 'button';
+      decline.textContent = 'Ohne Statistik';
+      decline.addEventListener('click', () => choose('decline'));
+      const allow = document.createElement('button');
+      allow.type = 'button';
+      allow.textContent = 'Statistik erlauben';
+      allow.addEventListener('click', () => choose('allow'));
+      buttons.append(decline, allow);
+      return { buttons, decline, allow };
+    }
+
+    const footer = choices();
+    banner.append(heading, explanation, choices().buttons);
+    settings.append(title, desc, status, footer.buttons);
+
+    function renderConsent() {
+      banner.hidden = decision !== undefined || !eligiblePage();
       status.textContent = decision === 'allow' ? 'Optionale Statistik ist erlaubt.' : 'Optionale Statistik ist aus.';
-      allow.setAttribute('aria-pressed', String(decision === 'allow'));
-      decline.setAttribute('aria-pressed', String(decision === 'decline'));
-    };
-    decline.addEventListener('click', () => { saveConsent('decline'); updateStatus(); });
-    allow.addEventListener('click', () => {
-      if (decision === 'allow') return;
-      saveConsent('allow'); updateStatus(); track();
-    });
+      footer.allow.setAttribute('aria-pressed', String(decision === 'allow'));
+      footer.decline.setAttribute('aria-pressed', String(decision === 'decline'));
+    }
+
+    function choose(value) {
+      if (decision === value) return;
+      saveConsent(value);
+      renderConsent();
+      if (value === 'allow') track();
+    }
+
     window.addEventListener('storage', event => {
       if (event.key !== key && event.key !== null) return;
-      decision = undefined; loadConsent(); updateStatus();
+      decision = undefined;
+      loadConsent();
+      renderConsent();
     });
-    buttons.append(decline, allow);
-    settings.append(title, desc, status, buttons);
+    renderConsent();
+    document.body.prepend(banner);
     mount.replaceChildren(settings);
-    updateStatus();
-    window.addEventListener('cxz-insights:navigation', track);
+    window.addEventListener('cxz-insights:navigation', () => { renderConsent(); track(); });
     track();
   }
 

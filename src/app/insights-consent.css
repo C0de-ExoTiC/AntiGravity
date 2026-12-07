@@ -5,3 +5,29 @@
 .cxz-insights-actions button { min-height: 44px; padding: .3rem .8rem; border: 1px solid currentColor; border-radius: .35rem; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .cxz-insights-actions button[aria-pressed='true'] { border-width: 2px; text-decoration: underline; }
 [data-cxz-insights-settings] :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.cxz-insights-banner {
+  position: fixed;
+  z-index: 10000;
+  inset-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+  max-width: 40rem;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #526276;
+  border-radius: .75rem;
+  background: #111827;
+  color: #f8fafc;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 45%);
+  text-align: start;
+  font: normal 1rem/1.5 system-ui, sans-serif;
+}
+.cxz-insights-banner[hidden] { display: none; }
+.cxz-insights-banner h2 { margin: 0; color: inherit; font: 700 1.125rem/1.3 system-ui, sans-serif; letter-spacing: normal; text-transform: none; }
+.cxz-insights-banner p { margin: .5rem 0 1rem; color: inherit; }
+.cxz-insights-banner .cxz-insights-actions { margin: 0; }
+.cxz-insights-banner button { flex: 1 1 9rem; border-color: #94a3b8; background: #1e293b; color: #f8fafc; font-weight: 600; }
+.cxz-insights-banner button:hover { background: #334155; }
+.cxz-insights-banner button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
