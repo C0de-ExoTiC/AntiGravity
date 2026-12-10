@@ -12,12 +12,12 @@ export const metadata = pageMetadata(
 const features = [
     { icon: ShieldCheck, title: "Verschlüsselte Verbindung", text: "Die Fernwartung erfolgt über RustDesk mit verschlüsselter Verbindung." },
     { icon: Server, title: "Eigene Infrastruktur", text: "Der Client wird für unseren CXZ-IT Vermittlungs- und Relay-Server eingerichtet." },
-    { icon: Fingerprint, title: "Sie behalten die Kontrolle", text: "Kein dauerhaftes Zugangspasswort durch die Serverkonfiguration. Unbeaufsichtigter Zugriff nur nach separater Vereinbarung." },
+    { icon: Fingerprint, title: "Sie behalten die Kontrolle", text: "Keine automatische Einrichtung eines dauerhaften Zugangspassworts. Unbeaufsichtigter Zugriff nur nach separater Vereinbarung." },
 ];
 
 const steps = [
     { n: "01", title: "Herunterladen", text: "Laden Sie den offiziellen RustDesk-Client für Windows herunter." },
-    { n: "02", title: "Einrichten", text: "Starten Sie RustDesk und importieren Sie unsere Serverkonfiguration über die untenstehende Schaltfläche." },
+    { n: "02", title: "Einrichten", text: "Starten Sie RustDesk und rufen Sie uns an. Wir begleiten Sie persönlich bei der Einrichtung und stellen Ihnen die benötigten Serverdaten zur Verfügung." },
     { n: "03", title: "Support starten", text: "Teilen Sie uns Ihre RustDesk-ID mit und bestätigen Sie die angefragte Verbindung." },
 ];
 
@@ -48,7 +48,7 @@ export default function FernwartungPage() {
                             <p className="text-lg font-semibold">Bereit für persönlichen IT-Support</p><p className="mt-2 text-sm text-gray-400">Verbindung mit der CXZ-IT Infrastruktur</p>
                         </div>
                         <div className="space-y-3">
-                            {["Offizielle RustDesk-Software", "Serverkonfiguration zum Importieren", "Keine automatische Passwortvergabe"].map(item => <div key={item} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-gray-200"><CheckCircle2 size={18} className="shrink-0 text-yellow-400" aria-hidden="true"/>{item}</div>)}
+                            {["Offizielle RustDesk-Software", "Persönlich begleitete Einrichtung", "Keine automatische Passwortvergabe"].map(item => <div key={item} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.03] px-4 py-3 text-sm text-gray-200"><CheckCircle2 size={18} className="shrink-0 text-yellow-400" aria-hidden="true"/>{item}</div>)}
                         </div>
                     </div>
                 </div>
@@ -56,14 +56,14 @@ export default function FernwartungPage() {
             <section aria-label="Vorteile" className="mx-auto grid max-w-7xl gap-5 px-6 pb-24 md:grid-cols-3">
                 {features.map(({icon: Icon,title,text}) => <article key={title} className="rounded-3xl border border-white/10 bg-[#0a0a0a] p-7"><Icon className="mb-5 text-yellow-400" size={30} aria-hidden="true"/><h2 className="mb-2 text-xl font-bold">{title}</h2><p className="leading-relaxed text-gray-400">{text}</p></article>)}
             </section>
-            <section aria-label="Serverkonfiguration" className="mx-auto max-w-4xl px-6 pb-20"><ServerConfig /></section>
+            <section aria-label="Persönliche Einrichtung" className="mx-auto max-w-4xl px-6 pb-20"><ServerConfig /></section>
             <section id="ablauf" className="scroll-mt-24 border-y border-white/10 bg-white/[0.025] px-6 py-20">
                 <div className="mx-auto max-w-7xl"><p className="mb-3 text-xs font-semibold uppercase tracking-[0.25em] text-yellow-400">In drei Schritten</p><h2 className="mb-10 text-4xl font-bold tracking-tight">So funktioniert die Fernwartung.</h2><div className="grid gap-6 md:grid-cols-3">{steps.map(s=><article key={s.n} className="rounded-3xl border border-white/10 bg-black p-7"><p className="mb-4 text-3xl font-bold text-yellow-400">{s.n}</p><h3 className="mb-2 text-xl font-bold">{s.title}</h3><p className="leading-relaxed text-gray-400">{s.text}</p></article>)}</div></div>
             </section>
             <section className="mx-auto max-w-4xl space-y-4 px-6 py-20">
                 <h2 className="mb-6 text-3xl font-bold">Gut zu wissen.</h2>
                 {[
-                    ["Muss RustDesk bereits installiert sein?", "Nein. Laden Sie den unveränderten offiziellen Windows-Client herunter. Eine bestehende Installation können Sie ebenfalls verwenden, wenn Sie unsere Serverkonfiguration importieren."],
+                    ["Muss RustDesk bereits installiert sein?", "Nein. Laden Sie den unveränderten offiziellen Windows-Client herunter. Eine bestehende Installation können Sie ebenfalls verwenden. Die Einrichtung für CXZ-IT erfolgt gemeinsam mit uns im Supportgespräch."],
                     ["Kann CXZ-IT jederzeit auf meinen PC zugreifen?", "Die Serverkonfiguration enthält kein permanentes Passwort. Eine Sitzung erfordert die entsprechende Freigabe oder gültige Zugangsdaten. Dauerhafter Zugriff wird nur separat vereinbart."],
                     ["Was mache ich bei einer Windows-Warnung?", "Der Download führt direkt zur Originaldatei des RustDesk-Projekts auf GitHub. Prüfen Sie den Herausgeber und umgehen Sie keine Sicherheitsrichtlinien Ihres Unternehmens. Wenden Sie sich im Zweifel an CXZ-IT."],
                     ["Welche Daten werden verarbeitet?", "RustDesk verarbeitet für den Verbindungsaufbau erforderliche technische Daten. Die Website übermittelt PC-Namen oder Zugangspasswörter nicht automatisch an CXZ-IT. Weitere Informationen finden Sie in unserer Datenschutzerklärung."]
