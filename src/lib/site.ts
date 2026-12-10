@@ -12,7 +12,7 @@ export const site = {
     phoneUri: "tel:+491739179752",
 } as const;
 
-export const publicPaths = ["/", "/leistungen", "/kontakt", "/news", "/impressum", "/datenschutz"] as const;
+export const publicPaths = ["/", "/leistungen", "/fernwartung", "/kontakt", "/news", "/impressum", "/datenschutz"] as const;
 
 export function pageMetadata(path: typeof publicPaths[number], title: string, description: string): Metadata {
     const socialTitle = `${title} | ${site.name}`;
