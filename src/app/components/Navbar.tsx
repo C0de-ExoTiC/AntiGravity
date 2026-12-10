@@ -11,6 +11,7 @@ import { Menu, X } from "lucide-react";
 const links = [
     { path: "/", label: "Startseite" },
     { path: "/leistungen", label: "Leistungen" },
+    { path: "/fernwartung", label: "Fernwartung" },
     { path: "/kontakt", label: "Kontakt" },
     { path: "/news", label: "News" },
     { path: "/impressum", label: "Impressum" },
